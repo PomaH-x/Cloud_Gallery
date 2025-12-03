@@ -1,0 +1,49 @@
+openapi: 3.0.0
+info:
+  title: Photo Gallery API
+  version: 1.0.0
+x-yc-apigateway:
+  cors:
+    origin: '*'
+    methods: '*'
+    allowedHeaders: '*'
+servers:
+  - url: https://{gateway_id}.apigw.yandexcloud.net
+paths:
+  /api/images:
+    get:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4es36sn4tijf2gf1je8
+        service_account_id: aje61vf4d5kb0agclj30
+        payload:
+          httpMethod: GET
+          path: /api/images
+      responses:
+        '200': { description: OK }
+  /api/upload:
+    post:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4es36sn4tijf2gf1je8
+        service_account_id: aje61vf4d5kb0agclj30
+        content:
+          '*/*':
+            passthrough: true
+      responses:
+        '200': { description: OK }
+  /api/images/{id}:
+    delete:
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4es36sn4tijf2gf1je8
+        service_account_id: aje61vf4d5kb0agclj30
+      responses:
+        '200': { description: OK }
+components: {}
+
